@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Lizeth - 1 de Octubre</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, #000 20%, #050018 80%, #000);
+      font-family: 'Trebuchet MS', sans-serif;
+      height: 100vh;
+      cursor: crosshair;
+    }
+
+    /* Fondo animado */
+    body::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,0,150,0.2), transparent 70%),
+                  radial-gradient(circle, rgba(0,200,255,0.2), transparent 70%),
+                  radial-gradient(circle, rgba(255,255,0,0.2), transparent 70%);
+      animation: moveGalaxy 30s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveGalaxy {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Estrellas */
+    .stars {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* Texto principal */
+    .center-text {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4em;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 20px #ff69b4, 0 0 30px #ff1493, 0 0 40px #ff1493;
+      animation: glow 3s infinite alternate;
+      cursor: pointer;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4, 0 0 30px #ff1493; }
+      to { text-shadow: 0 0 30px #fff, 0 0 50px #ff69b4, 0 0 70px #ff1493; }
+    }
+
+    /* Palabras flotantes */
+    .float-word {
+      position: absolute;
+      font-size: 1.2em;
+      opacity: 0.8;
+      animation: float 12s ease-in-out infinite, side 6s ease-in-out infinite alternate;
+      color: #ffb6c1;
+      text-shadow: 0 0 10px #ff69b4;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      to { transform: translateY(-20vh); opacity: 0; }
+    }
+
+    @keyframes side {
+      from { transform: translateX(-20px); }
+      to { transform: translateX(20px); }
+    }
+
+    /* Estrellas fugaces */
+    .shooting-star {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, white, transparent);
+      transform: rotate(25deg);
+      opacity: 0;
+    }
+
+    @keyframes shooting {
+      0% { left: -200px; top: 10%; opacity: 0; }
+      10% { opacity: 1; }
+      50% { left: 110%; top: 80%; opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Texto del fondo */
+    .background-text {
+      position: absolute;
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2em;
+      opacity: 0.2;
+      color: #fff;
+      text-shadow: 0 0 15px #00f;
+    }
+
+    /* Destellos al pasar el mouse */
+    .spark {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 1em;
+      opacity: 0.8;
+      animation: fadeOut 2s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(2); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Texto principal -->
+  <div class="center-text">LIZETH</div>
+
+  <!-- Palabras flotantes -->
+  <div class="float-word" style="left:10%; animation-delay:1s;">mi amada</div>
+  <div class="float-word" style="left:30%; animation-delay:3s;">mi niña</div>
+  <div class="float-word" style="left:50%; animation-delay:5s;">mi princesa</div>
+  <div class="float-word" style="left:70%; animation-delay:7s;">mi cielo</div>
+  <div class="float-word" style="left:20%; animation-delay:9s;">mi vida</div>
+  <div class="float-word" style="left:40%; animation-delay:11s;">my sky</div>
+  <div class="float-word" style="left:60%; animation-delay:13s;">my life</div>
+  <div class="float-word" style="left:80%; animation-delay:15s;">my love</div>
+  <div class="float-word" style="left:50%; animation-delay:17s;">my girl</div>
+
+  <!-- Texto del fondo -->
+  <div class="background-text">1 de Octubre</div>
+
+  <script>
+    // Generador de estrellas
+    for (let i = 0; i < 100; i++) {
+      let star = document.createElement("div");
+      star.className = "stars";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.animationDuration = (1 + Math.random() * 2) + "s";
+      document.body.appendChild(star);
+    }
+
+    // Estrella fugaz al hacer clic/tocar
+    document.body.addEventListener("click", (e) => {
+      let shooting = document.createElement("div");
+      shooting.className = "shooting-star";
+      shooting.style.top = e.clientY + "px";
+      shooting.style.left = e.clientX + "px";
+      shooting.style.animation = "shooting 2s linear forwards";
+      document.body.appendChild(shooting);
+      setTimeout(() => shooting.remove(), 2000);
+    });
+
+    // Destellos románticos al mover el mouse
+    const mensajes = ["💖 Te amo", "🌹 Eres mi cielo", "✨ Mi niña", "💕 Mi vida", "🌙 Mi princesa"];
+    document.body.addEventListener("mousemove", (e) => {
+      if (Math.random() < 0.05) { // no llenar la pantalla demasiado
+        let spark = document.createElement("div");
+        spark.className = "spark";
+        spark.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+        spark.style.left = e.clientX + "px";
+        spark.style.top = e.clientY + "px";
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 2000);
+      }
+    });
+  </script>
+</body>
+</html>
